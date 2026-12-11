@@ -213,7 +213,7 @@ $("avgBox").style.display=n>1?"block":"none";
 var w=avg>=0?"削減":"増加",A=function(x){return yen(Math.abs(x))};
 $("msg").textContent=n?("入力いただいた"+(n===1?"1か月分":n+"か月分の平均")+"をもとにすると、1か月で約"+A(avg)+"、1年で約"+A(avg*12)+"、10年で約"+A(avg*120)+"の"+w+"になります。"):"単価と使用量を入力すると、ここに結果が表示されます。";
 var body="燃料費削減シミュレーションの結果について相談したいです。\n\n入力月数:"+n+"か月\n削減額(合計):"+yen(tot)+"\n1か月あたり:"+yen(avg)+"\n1年換算:"+yen(avg*12)+"\n10年換算:"+yen(avg*120)+"\n削減率:"+rate.toFixed(1)+"%\n\n【ご入力内容と月別の結果】\n"+lines.join("\n\n")+"\n\n会社名・ご担当者名:\n電話番号:\n";
-$("mail").href="mailto:"+CO.email+"?subject="+encodeURIComponent("燃料費削減シミュレーションのお問い合わせ")+"&body="+encodeURIComponent(body);
+$("mail").href="mailto:"+CO.email+"?subject="+encodeURIComponent("燃料費削減シミュレーションのお問い合わせ 提供：一般社団法人ゲンバくん")+"&body="+encodeURIComponent(body);
 }
 $("inp").addEventListener("input",calc);
 $("copy").addEventListener("click",function(){["pg","ug","pd","ud"].forEach(function(k){var v=document.querySelector('#inp input[data-k="'+k+'"][data-i="0"]').value;document.querySelectorAll('#inp input[data-k="'+k+'"]').forEach(function(e){e.value=v})});calc()});
